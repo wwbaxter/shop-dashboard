@@ -25,6 +25,7 @@
       --header-height: 76px;
 
       --job-width: 371px;
+      --scope-width: 719px;
       --rfp-width: 67px;
       --ship-width: 67px;
       --pm-width: 67px;
@@ -80,6 +81,12 @@
     .job {
       width: var(--job-width);
       background: #a9cbea;
+    }
+
+    /* NEW SCOPE SYNOPSYS COLUMN */
+    .scope {
+      width: var(--scope-width);
+      background: #d9d9d9;
     }
 
     .rfp {
@@ -188,6 +195,12 @@
         <div class="header-label">Job</div>
       </div>
 
+      <!-- NEW SCOPE SYNOPSYS COLUMN -->
+      <div class="header-cell scope">
+        <div class="top-strip"></div>
+        <div class="header-label">Scope Synopsys</div>
+      </div>
+
       <div class="header-cell rfp">
         <div class="top-strip"></div>
         <div class="header-label">RFP</div>
@@ -245,7 +258,7 @@
 
     // SCROLL SETTINGS
     const SHEET_HEIGHT = 2200;
-    const SCROLL_SPEED = 0;
+    const SCROLL_SPEED = 15;
 
     const TOP_PAUSE = 5000;
     const BOTTOM_PAUSE = 5000;

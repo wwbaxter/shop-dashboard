@@ -25,9 +25,9 @@
       --header-height: 76px;
 
       --job-width: 371px;
-      --scope-width: 719px;
       --rfp-width: 67px;
       --ship-width: 67px;
+      --scope-width: 719px;
       --pm-width: 67px;
       --install-width: 67px;
 
@@ -83,12 +83,6 @@
       background: #a9cbea;
     }
 
-    /* NEW SCOPE SYNOPSYS COLUMN */
-    .scope {
-      width: var(--scope-width);
-      background: #d9d9d9;
-    }
-
     .rfp {
       width: var(--rfp-width);
       background: #ffff00;
@@ -97,6 +91,11 @@
     .ship {
       width: var(--ship-width);
       background: #ff2525;
+    }
+
+    .scope {
+      width: var(--scope-width);
+      background: #d9d9d9;
     }
 
     .pm {
@@ -160,7 +159,7 @@
       color: black;
     }
 
-    /* SCROLLING EXCEL AREA */
+    /* EXCEL DISPLAY AREA */
     #viewport {
       position: fixed;
       top: var(--header-height);
@@ -179,7 +178,6 @@
       height: 2200px;
       border: none;
       background: white;
-      will-change: transform;
     }
   </style>
 </head>
@@ -195,12 +193,6 @@
         <div class="header-label">Job</div>
       </div>
 
-      <!-- NEW SCOPE SYNOPSYS COLUMN -->
-      <div class="header-cell scope">
-        <div class="top-strip"></div>
-        <div class="header-label">Scope Synopsys</div>
-      </div>
-
       <div class="header-cell rfp">
         <div class="top-strip"></div>
         <div class="header-label">RFP</div>
@@ -209,6 +201,12 @@
       <div class="header-cell ship">
         <div class="top-strip"></div>
         <div class="header-label">Ship</div>
+      </div>
+
+      <!-- SCOPE SYNOPSYS COLUMN -->
+      <div class="header-cell scope">
+        <div class="top-strip"></div>
+        <div class="header-label">Scope Synopsys</div>
       </div>
 
       <div class="header-cell pm">
@@ -230,7 +228,7 @@
     </div>
   </div>
 
-  <!-- SCROLLING WORKBOOK -->
+  <!-- EXCEL WORKBOOK -->
   <div id="viewport">
     <iframe
       id="excel"
@@ -258,6 +256,9 @@
 
     // SCROLL SETTINGS
     const SHEET_HEIGHT = 2200;
+
+    // 0 = stationary at top
+    // 15 = previous automatic scrolling speed
     const SCROLL_SPEED = 0;
 
     const TOP_PAUSE = 5000;
@@ -322,7 +323,7 @@
     // BUILD HEADER ON PAGE LOAD
     buildDateHeaders();
 
-    // VERTICAL SCROLLING
+    // VERTICAL SCROLLING SETTINGS
     let offset = 0;
     let direction = 1;
 
@@ -366,19 +367,26 @@
         }
       }
 
-      // SCROLL DOWN AND UP ONLY
       frame.style.transform =
         `translateY(-${HEADER_CROP + offset}px)`;
 
       requestAnimationFrame(animate);
     }
 
+    // POSITION WORKBOOK AT TOP
+    // Crop original Excel header rows.
+    frame.style.transform =
+      `translateY(-${HEADER_CROP}px)`;
+
     // LOAD WORKBOOK ONCE
     // NO AUTOMATIC REFRESH
     frame.src = EXCEL_URL;
 
-    // START CONTINUOUS SCROLLING
-    requestAnimationFrame(animate);
+    // ONLY ENABLE ANIMATION IF SCROLL SPEED
+    // IS GREATER THAN ZERO
+    if (SCROLL_SPEED > 0) {
+      requestAnimationFrame(animate);
+    }
 
   </script>
 

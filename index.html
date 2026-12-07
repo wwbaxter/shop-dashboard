@@ -238,8 +238,9 @@
 
   <script>
     // SHAREPOINT WORKBOOK
+    // REQUEST CELL A1 AS THE STARTING POSITION
     const EXCEL_URL =
-      "https://infinityarch.sharepoint.com/sites/PMs/_layouts/15/Doc.aspx?sourcedoc={3f791bc9-e80c-4c23-969f-63aa5ef29fc0}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True";
+      "https://infinityarch.sharepoint.com/sites/PMs/_layouts/15/Doc.aspx?sourcedoc={3f791bc9-e80c-4c23-969f-63aa5ef29fc0}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&ActiveCell=A1";
 
     // DYNAMIC DATE HEADER SETTINGS
     // Third calendar column is always today.
@@ -258,7 +259,7 @@
     const SHEET_HEIGHT = 2200;
 
     // 0 = stationary at top
-    // 15 = previous automatic scrolling speed
+    // 15 = automatic vertical scrolling
     const SCROLL_SPEED = 0;
 
     const TOP_PAUSE = 5000;
@@ -367,16 +368,43 @@
         }
       }
 
+      // KEEP IFRAME HORIZONTALLY ALIGNED
       frame.style.transform =
-        `translateY(-${HEADER_CROP + offset}px)`;
+        `translate(0px, -${HEADER_CROP + offset}px)`;
 
       requestAnimationFrame(animate);
     }
 
-    // POSITION WORKBOOK AT TOP
-    // Crop original Excel header rows.
-    frame.style.transform =
-      `translateY(-${HEADER_CROP}px)`;
+    // POSITION DASHBOARD AT TOP AND LEFT
+    function resetPosition() {
+      offset = 0;
+      direction = 1;
+
+      window.scrollTo(0, 0);
+
+      viewport.scrollLeft = 0;
+      viewport.scrollTop = 0;
+
+      document.getElementById(
+        "fixedHeader"
+      ).scrollLeft = 0;
+
+      frame.style.left = "0px";
+
+      frame.style.transform =
+        `translate(0px, -${HEADER_CROP}px)`;
+    }
+
+    // RESET POSITION WHEN WORKBOOK LOADS
+    frame.addEventListener("load", function () {
+      resetPosition();
+
+      pauseUntil =
+        Date.now() + TOP_PAUSE;
+    });
+
+    // INITIAL POSITION
+    resetPosition();
 
     // LOAD WORKBOOK ONCE
     // NO AUTOMATIC REFRESH
